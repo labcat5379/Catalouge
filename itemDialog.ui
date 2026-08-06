@@ -1,0 +1,1059 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>CostumeDialog</class>
+ <widget class="QDialog" name="CostumeDialog">
+  <property name="enabled">
+   <bool>true</bool>
+  </property>
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>710</width>
+    <height>726</height>
+   </rect>
+  </property>
+  <property name="contextMenuPolicy">
+   <enum>Qt::ContextMenuPolicy::NoContextMenu</enum>
+  </property>
+  <property name="windowTitle">
+   <string>Costume</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <layout class="QHBoxLayout" name="topLayout">
+     <item>
+      <layout class="QVBoxLayout" name="leftLayout">
+       <item>
+        <widget class="QLabel" name="imageLabel">
+         <property name="text">
+          <string>placeholder for image</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="imageSelectButton">
+         <property name="text">
+          <string>Select Image File</string>
+         </property>
+         <property name="icon">
+          <iconset theme="QIcon::ThemeIcon::InsertImage"/>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="genIdButton">
+         <property name="text">
+          <string>Generate Tag ID</string>
+         </property>
+         <property name="checkable">
+          <bool>false</bool>
+         </property>
+         <property name="autoDefault">
+          <bool>false</bool>
+         </property>
+         <property name="flat">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QFormLayout" name="leftForm">
+         <item row="0" column="0">
+          <widget class="QLabel" name="nameLabel">
+           <property name="text">
+            <string>Costume Name:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="nameEdit"/>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="idLabel">
+           <property name="text">
+            <string>Tag ID:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLineEdit" name="idEdit"/>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="locationLabel">
+           <property name="text">
+            <string>Location:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QLineEdit" name="locationEdit"/>
+         </item>
+         <item row="4" column="0" colspan="2">
+          <widget class="QLabel" name="checkOutUserLabel">
+           <property name="text">
+            <string>checkOutUser, oops!</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="showsLabel">
+           <property name="text">
+            <string>Show:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QComboBox" name="showsDD">
+           <property name="editable">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="0">
+          <widget class="QLabel" name="barcodeLabel">
+           <property name="text">
+            <string>TMP</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="1">
+          <widget class="QWidget" name="barcodeFormatter" native="true"/>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="rightLayout">
+       <item>
+        <layout class="QFormLayout" name="rightForm">
+         <item row="1" column="0">
+          <widget class="QLabel" name="sizeLabel">
+           <property name="text">
+            <string>Size:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <layout class="QHBoxLayout" name="sizeInputLayout">
+           <item>
+            <widget class="QComboBox" name="comboBox_2">
+             <property name="editable">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="comboBox_3">
+             <property name="editable">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="comboBox">
+             <property name="editable">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="lineEdit"/>
+           </item>
+          </layout>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="typeLabel">
+           <property name="text">
+            <string>Type:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QComboBox" name="typeDD">
+           <property name="editable">
+            <bool>true</bool>
+           </property>
+           <property name="currentIndex">
+            <number>0</number>
+           </property>
+           <property name="frame">
+            <bool>true</bool>
+           </property>
+           <item>
+            <property name="text">
+             <string>Accessories</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Accessories - Purse</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Apron</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Belt</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Blomers</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Breeches / Knickers</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Blouse</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Boa</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Bodice</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>New Item</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Bra</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Cape</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Coat</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Collar / Jabbot</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Crown / Triara</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Cuffs</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Cummerbund</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Dress</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Frock Coats</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Gloves - Leather</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Gloves - Satin</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Hat</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Jacket</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Jewelry</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Leotard</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Pajamas</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Pants / Slacks</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Petticoat / Underskirt</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Robe</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Scard</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Shirt</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Shoes</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Shorts</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Skirt</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Suit Coat</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Sweater</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Swim Suit</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Tank Top</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Tie</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Tights</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Tunic</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Tutu</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Unitard / Jumpsuit</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Vest</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Wedding Dress</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Wig</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="timeLabel">
+           <property name="text">
+            <string>Time Period:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QComboBox" name="timeDD">
+           <property name="editable">
+            <bool>true</bool>
+           </property>
+           <property name="currentIndex">
+            <number>0</number>
+           </property>
+           <item>
+            <property name="text">
+             <string>Contemporary</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>80's</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>70's</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>60's</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>50's</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>1900-1940's</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Victorian</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Medival / Fairytale</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Ancient</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="colorLabel">
+           <property name="text">
+            <string>Color:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QComboBox" name="colorDD">
+           <property name="editable">
+            <bool>true</bool>
+           </property>
+           <property name="currentIndex">
+            <number>0</number>
+           </property>
+           <item>
+            <property name="text">
+             <string>Black</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Blue</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Bronze</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Brown</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Burgundy</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Clear / Transparent</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Cream</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Gold</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Green</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Grey</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Multicolor</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Orange</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Pink</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Purple</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Red</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Silver</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Tan / Nude</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Turquoise</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>White</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Yellow</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item row="5" column="0">
+          <widget class="QLabel" name="patternLabel">
+           <property name="text">
+            <string>Pattern:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="1">
+          <widget class="QComboBox" name="patternDD">
+           <property name="editable">
+            <bool>true</bool>
+           </property>
+           <property name="currentIndex">
+            <number>0</number>
+           </property>
+           <item>
+            <property name="text">
+             <string>Abstract</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Animal Paint</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Argyle</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Blocks</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Brocade</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Camouflage</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Checks</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Ethnic</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Floral</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Geometric</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Herringbone</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Houndstooth</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Lace</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Paisley</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Pin Stripe</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Plaid</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Polka Dots</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Small Print</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Solid</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Stripes</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Tweed</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item row="6" column="0">
+          <widget class="QLabel" name="fabricLabel">
+           <property name="text">
+            <string>Fabric:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="6" column="1">
+          <widget class="QComboBox" name="fabricDD">
+           <property name="editable">
+            <bool>true</bool>
+           </property>
+           <item>
+            <property name="text">
+             <string>Wool</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Cotton</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Synthetic</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Linen</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Cotton-Poly Blend</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Silk</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Polyester</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Leather</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Swede</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Denim</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Knit</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item row="7" column="0">
+          <widget class="QLabel" name="textureLabel">
+           <property name="text">
+            <string>Texture:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="7" column="1">
+          <widget class="QComboBox" name="textureDD">
+           <property name="editable">
+            <bool>true</bool>
+           </property>
+           <item>
+            <property name="text">
+             <string>Silky</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Shiny</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Rough</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Layered</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Scratchy</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Billowy</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Stretchy</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Atheltic</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Distressed</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item row="8" column="0">
+          <widget class="QLabel" name="setPartLabel">
+           <property name="text">
+            <string>Part of a Set?</string>
+           </property>
+          </widget>
+         </item>
+         <item row="8" column="1">
+          <layout class="QHBoxLayout" name="partSetInputLayout">
+           <item>
+            <widget class="QCheckBox" name="partSetCB">
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="partSetEdit"/>
+           </item>
+          </layout>
+         </item>
+         <item row="9" column="0">
+          <widget class="QLabel" name="multiplesLabel">
+           <property name="text">
+            <string>Multiples?</string>
+           </property>
+          </widget>
+         </item>
+         <item row="9" column="1">
+          <layout class="QHBoxLayout" name="multiplesInputLayout">
+           <item>
+            <widget class="QCheckBox" name="multiplesCB">
+             <property name="text">
+              <string/>
+             </property>
+             <property name="tristate">
+              <bool>false</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="multiplesEdit"/>
+           </item>
+          </layout>
+         </item>
+         <item row="10" column="0">
+          <widget class="QLabel" name="cleaningLabel">
+           <property name="text">
+            <string>Cleaning Code: </string>
+           </property>
+          </widget>
+         </item>
+         <item row="10" column="1">
+          <layout class="QGridLayout" name="gridLayout">
+           <item row="0" column="2">
+            <widget class="QCheckBox" name="cleanOtherCB">
+             <property name="text">
+              <string>Other</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QCheckBox" name="drycleanCB">
+             <property name="text">
+              <string>Dry Clean</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="0">
+            <widget class="QCheckBox" name="hwashCB">
+             <property name="text">
+              <string>Hand Wash</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QCheckBox" name="machineCB">
+             <property name="text">
+              <string>Machine</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QCheckBox" name="spotCB">
+             <property name="text">
+              <string>spot</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item row="11" column="0">
+          <widget class="QLabel" name="replaceCostLabel">
+           <property name="text">
+            <string>Replacement Cost:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="11" column="1">
+          <widget class="QLineEdit" name="replaceCostEdit"/>
+         </item>
+         <item row="12" column="0">
+          <widget class="QLabel" name="rentalCostLabel">
+           <property name="text">
+            <string>Rental Cost: </string>
+           </property>
+          </widget>
+         </item>
+         <item row="12" column="1">
+          <widget class="QLineEdit" name="rentalCostEdit"/>
+         </item>
+         <item row="13" column="0">
+          <widget class="QLabel" name="designerLabel">
+           <property name="text">
+            <string>Designer / Source:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="13" column="1">
+          <widget class="QLineEdit" name="designerEdit"/>
+         </item>
+         <item row="14" column="0">
+          <widget class="QLabel" name="damagedLabel">
+           <property name="text">
+            <string>Damaged?</string>
+           </property>
+          </widget>
+         </item>
+         <item row="14" column="1">
+          <widget class="QCheckBox" name="damagedCB"/>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QPlainTextEdit" name="notesText">
+         <property name="placeholderText">
+          <string>Notes</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="lowerButtonLayout">
+     <item>
+      <widget class="QPushButton" name="deleteButton">
+       <property name="text">
+        <string>Delete Costume</string>
+       </property>
+       <property name="icon">
+        <iconset theme="QIcon::ThemeIcon::EditDelete"/>
+       </property>
+       <property name="autoDefault">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QDialogButtonBox" name="buttonBox">
+       <property name="enabled">
+        <bool>true</bool>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="standardButtons">
+        <set>QDialogButtonBox::StandardButton::Cancel|QDialogButtonBox::StandardButton::Save</set>
+       </property>
+       <property name="centerButtons">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>rejected()</signal>
+   <receiver>CostumeDialog</receiver>
+   <slot>reject()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>462</x>
+     <y>900</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>286</x>
+     <y>274</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>accepted()</signal>
+   <receiver>CostumeDialog</receiver>
+   <slot>accept()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>394</x>
+     <y>900</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>157</x>
+     <y>274</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

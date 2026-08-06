@@ -1,0 +1,39 @@
+[
+    {
+        "color": "q12q13r",
+        "damaged": true,
+        "designer": "desgi",
+        "fabric": "ft4qe2",
+        "id": 0,
+        "isProp": false,
+        "location": "locaiw4gv",
+        "multiples": true,
+        "multiplesText": "13f13f",
+        "name": "ggfgbhgghgh",
+        "notes": "notes notes notes note ntoes",
+        "partOfSet": true,
+        "partOfSetText": "q23f",
+        "pattern": "f42q1",
+        "rentalCost": "rent",
+        "replacementCost": "reaplce",
+        "texture": "q23rf",
+        "timePeriod": "2rf",
+        "type": "1f31"
+    },
+    {
+        "id": 0,
+        "isProp": false,
+        "name": "2gv24gq324gf"
+    },
+    {
+        "id": 0,
+        "isProp": false,
+        "location": "location",
+        "name": "testingRN",
+        "texture": "rough"
+    },
+    {
+        "id": 0,
+        "isProp": false
+    }
+]
