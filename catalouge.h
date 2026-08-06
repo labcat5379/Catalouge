@@ -9,11 +9,11 @@
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
-class Catalouge;
+class CatalougeWindow;
 }
 QT_END_NAMESPACE
 
-class Catalouge : public QWidget
+class Catalouge : public QMainWindow
 {
     Q_OBJECT
 
@@ -130,7 +130,7 @@ private:
 
 
 private:
-    Ui::Catalouge *ui;
+    Ui::CatalougeWindow *ui;
 
 };
 #endif // CATALOUGE_H

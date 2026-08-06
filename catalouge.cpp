@@ -4,8 +4,8 @@
 #include "user.h"
 
 Catalouge::Catalouge(QWidget *parent)
-    : QWidget(parent)
-    , ui(new Ui::Catalouge)
+    : QMainWindow(parent)
+    , ui(new Ui::CatalougeWindow)
 {
     ui->setupUi(this);
 
@@ -63,6 +63,7 @@ Catalouge::Catalouge(QWidget *parent)
     QObject::connect(ui->searchInputUsers, &QLineEdit::returnPressed, this, &Catalouge::usersSearchButtonClicked);
 
     initJson();
+
 }
 
 Catalouge::~Catalouge()
