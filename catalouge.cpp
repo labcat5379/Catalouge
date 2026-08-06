@@ -29,10 +29,6 @@ Catalouge::Catalouge(QWidget *parent)
 
     checkOutUser = nullptr;
 
-    // symbol = ZBarcode_Create();
-    // ZBarcode_Encode(symbol, qPrintable(QString("1234")), 0);
-
-
     QObject::connect(userDialog, &UserDialog::sendNewUser, this, &Catalouge::acceptNewUser);
     QObject::connect(itemDialog, &ItemDialog::sendNewItem, this, &Catalouge::acceptNewItem);
     // QObject::connect(ui->tabWidget, &QTabWidget::currentChanged, this, &Catalouge::tabChanged);
@@ -68,7 +64,6 @@ Catalouge::Catalouge(QWidget *parent)
 
 Catalouge::~Catalouge()
 {
-    // ZBarcode_Delete(symbol);
     delete ui;
 }
 
