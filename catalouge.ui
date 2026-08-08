@@ -27,7 +27,7 @@
        <enum>QTabWidget::TabPosition::West</enum>
       </property>
       <property name="currentIndex">
-       <number>4</number>
+       <number>0</number>
       </property>
       <widget class="QWidget" name="items">
        <attribute name="title">
@@ -136,8 +136,8 @@
             <rect>
              <x>0</x>
              <y>0</y>
-             <width>730</width>
-             <height>443</height>
+             <width>98</width>
+             <height>28</height>
             </rect>
            </property>
            <layout class="QVBoxLayout" name="verticalLayout_5">
@@ -248,8 +248,8 @@
             <rect>
              <x>0</x>
              <y>0</y>
-             <width>730</width>
-             <height>476</height>
+             <width>98</width>
+             <height>28</height>
             </rect>
            </property>
            <layout class="QVBoxLayout" name="verticalLayout_7">
@@ -339,17 +339,22 @@
      <height>24</height>
     </rect>
    </property>
-   <widget class="QMenu" name="menusettings">
+   <widget class="QMenu" name="menuEdit">
     <property name="title">
-     <string>settings</string>
+     <string>Edit</string>
     </property>
-    <addaction name="actionsettings"/>
+    <addaction name="actionSettings"/>
    </widget>
-   <addaction name="menusettings"/>
+   <addaction name="menuEdit"/>
   </widget>
   <action name="actionsettings">
    <property name="text">
     <string>settings</string>
+   </property>
+  </action>
+  <action name="actionSettings">
+   <property name="text">
+    <string>Settings</string>
    </property>
   </action>
  </widget>

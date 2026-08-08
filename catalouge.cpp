@@ -15,6 +15,9 @@ Catalouge::Catalouge(QWidget *parent)
     itemDialog = new ItemDialog(this);
     userDialog = new UserDialog(this);
 
+    settings = new Settings;
+    settingsDialog = new SettingsDialog(settings, this);
+
     // dialogButtonDefaultFalse(itemDialog);
     // dialogButtonDefaultFalse(userDialog);
 
@@ -22,6 +25,7 @@ Catalouge::Catalouge(QWidget *parent)
     itemDirString = QString("catalougeData/items");
     itemImagesDir = QString(itemDirString).append("/itemImages");
     userDirString = QString("catalougeData/users");
+    settingsJSONString = QString("catalougeData/settings.json");
 
 
     itemDialog->setItemDir(itemDirString, itemImagesDir);
@@ -58,7 +62,12 @@ Catalouge::Catalouge(QWidget *parent)
     QObject::connect(ui->searchInputUsers, &QLineEdit::textChanged, this, &Catalouge::usersSearchBoxEdited);
     QObject::connect(ui->searchInputUsers, &QLineEdit::returnPressed, this, &Catalouge::usersSearchButtonClicked);
 
+    QObject::connect(ui->actionSettings, &QAction::triggered, this, &Catalouge::openSettings);
+
+    QObject::connect(settingsDialog, &QDialog::accepted, this, &Catalouge::applySettings);
+
     initJson();
+    loadSettings();
 
 }
 
@@ -1285,4 +1294,67 @@ bool Catalouge::anySearchButtonClicked(QScrollArea* scrollArea)
     // QPushButton* const visibleButton = visibleWidget->findChild<QPushButton*>();
     emit visibleWidget->clicked();
     return true;
+}
+
+void Catalouge::openSettings()
+{
+    settingsDialog->open();
+}
+
+void Catalouge::applySettings()
+{
+    settingsDialog->saveSettings();
+
+    // save settings before applying in case of crash
+
+    QFile file(settingsJSONString);
+    if(!file.open(QIODevice::WriteOnly | QIODevice::Text))
+    {
+        qInfo() << "\nCatalouge::applySettings failed to open " << settingsJSONString;
+        qFatal("crashing violently");
+    }
+    QJsonObject settingsObject;
+    settingsObject.insert("allowChangeDD", settings->allowChangeDD);
+    qInfo() << "saving!!!!";
+    file.write(QJsonDocument(settingsObject).toJson());
+    file.close();
+
+    // change behavior to match settings
+    itemDialog->setAllowChangeDD(settings->allowChangeDD);
+}
+
+void Catalouge::loadSettings()
+{
+    QFile settingsFile(settingsJSONString);
+    if (!settingsFile.exists())
+    {
+        // do nothing
+        return;
+    }
+    if(!(settingsFile.open(QIODevice::ReadOnly | QIODevice::Text)))
+    {
+        qInfo() << "Failed to open settingsFile";
+        qFatal("crashing violently");
+    }
+    QByteArray settingsBytes = settingsFile.readAll();
+    settingsFile.close();
+
+    QJsonDocument settingsDoc = QJsonDocument::fromJson(settingsBytes);
+    QJsonObject settingsObj = settingsDoc.object();
+    if (settingsObj.empty())
+    {
+        // is broken
+        return;
+    }
+
+    if (QJsonObject::Iterator it = settingsObj.find("allowChangeDD"); it != settingsObj.end())
+    {
+        settings->allowChangeDD = it.value().toBool();
+    }
+
+    settingsDialog->loadSettings();
+    itemDialog->setAllowChangeDD(settings->allowChangeDD);
+
+    qInfo() << settings->allowChangeDD;
+
 }

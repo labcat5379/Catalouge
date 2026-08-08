@@ -16,6 +16,7 @@ SOURCES += \
     main.cpp \
     catalouge.cpp \
     #propdialog.cpp \
+    settingsdialog.cpp \
     user.cpp \
     userdialog.cpp \
 
@@ -26,6 +27,8 @@ HEADERS += \
     item.h \
     #propdialog.h \
     itemDialog.h \
+    settings.h \
+    settingsdialog.h \
     user.h \
     userdialog.h \
 
@@ -33,6 +36,7 @@ FORMS += \
     catalouge.ui \
     #propdialog.ui \
     itemDialog.ui \
+    settingsdialog.ui \
     userdialog.ui \
 
 # OTHER_FILES += \

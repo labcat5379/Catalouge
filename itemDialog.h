@@ -24,6 +24,8 @@ public:
 
     void keyPressEvent(QKeyEvent* event);
 
+    void setAllowChangeDD(bool newAllowChangeDD) {allowChangeDD = newAllowChangeDD;}
+
 signals:
     void sendNewItem(Item* newItem);
     void itemUpdated(Item* item);
@@ -40,12 +42,14 @@ private slots:
     void on_genIdButton_clicked();
 
 private:
+    void setDDSettings();
     Ui::CostumeDialog *ui;
     Item* currentItem;
     QString itemDirString;
     QString itemImagesDir;
     QFileInfo imageFileInfo;
     bool currentItemIsProp;
+    bool allowChangeDD;
 };
 
 #endif // ITEMDIALOG_H

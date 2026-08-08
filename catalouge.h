@@ -5,6 +5,8 @@
 #include "item.h"
 #include "userdialog.h"
 #include "user.h"
+#include "settingsdialog.h"
+#include "settings.h"
 #include <QtWidgets>
 
 QT_BEGIN_NAMESPACE
@@ -99,6 +101,10 @@ private slots:
     void anySearchBoxEdited(QString currentText, QScrollArea* scrollArea);
     bool anySearchButtonClicked(QScrollArea* scrollArea);
 
+    void openSettings();
+    void applySettings();
+    void loadSettings();
+
 private:
     void remove_widget();
     ItemDialog* itemDialog;
@@ -106,11 +112,14 @@ private:
     QList<Item*> items;
     QList<User*> users;
 
+    SettingsDialog* settingsDialog;
+
     // dir / file strings
     QString dataDirString;
     QString itemDirString;
     QString itemImagesDir;
     QString userDirString;
+    QString settingsJSONString;
 
     // hash map that connects items and users to a qlist of widget*
     QHash<Item*, QList<QPointer<QWidget>>> itemsWidgets;
@@ -127,6 +136,8 @@ private:
     User* jsonObjToUser(QJsonObject& userObject);
     // QJsonArray jItems;
     // QJsonArray jUsers;
+
+    Settings* settings;
 
 
 private:

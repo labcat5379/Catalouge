@@ -173,6 +173,11 @@
            </property>
            <item>
             <property name="text">
+             <string/>
+            </property>
+           </item>
+           <item>
+            <property name="text">
              <string>Accessories</string>
             </property>
            </item>
@@ -420,6 +425,11 @@
            </property>
            <item>
             <property name="text">
+             <string/>
+            </property>
+           </item>
+           <item>
+            <property name="text">
              <string>Contemporary</string>
             </property>
            </item>
@@ -480,6 +490,11 @@
            <property name="currentIndex">
             <number>0</number>
            </property>
+           <item>
+            <property name="text">
+             <string/>
+            </property>
+           </item>
            <item>
             <property name="text">
              <string>Black</string>
@@ -597,6 +612,11 @@
            <property name="currentIndex">
             <number>0</number>
            </property>
+           <item>
+            <property name="text">
+             <string/>
+            </property>
+           </item>
            <item>
             <property name="text">
              <string>Abstract</string>
@@ -718,6 +738,11 @@
            </property>
            <item>
             <property name="text">
+             <string/>
+            </property>
+           </item>
+           <item>
+            <property name="text">
              <string>Wool</string>
             </property>
            </item>
@@ -785,6 +810,11 @@
            <property name="editable">
             <bool>true</bool>
            </property>
+           <item>
+            <property name="text">
+             <string/>
+            </property>
+           </item>
            <item>
             <property name="text">
              <string>Silky</string>

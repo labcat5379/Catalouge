@@ -87,9 +87,10 @@ Item::Item(QString newName, bool newIsProp, QUuid newUUID) : Item(newName, newIs
 
 void Item::ddAddItem(QComboBox* dd, QString text)
 {
-    // dont add if empty string
+    // dont add if empty string, set index to the beginning (where empty string is)
     if (text == "")
     {
+        dd->setCurrentIndex(0);
         return;
     }
     int index = dd->findText(text);

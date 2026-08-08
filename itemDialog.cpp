@@ -11,6 +11,7 @@ ItemDialog::ItemDialog(QWidget *parent)
     ui->setupUi(this);
 
     currentItem = nullptr;
+    allowChangeDD = false;
 }
 
 ItemDialog::~ItemDialog()
@@ -20,6 +21,7 @@ ItemDialog::~ItemDialog()
 
 void ItemDialog::clear()
 {
+    setDDSettings();
     qInfo() << "ItemDialog::clear()";
     currentItem = nullptr;
 
@@ -60,6 +62,17 @@ void ItemDialog::clear()
     ui->fabricDD->clearEditText();
     ui->textureDD->clearEditText();
 
+    // set DD's to empty string (index 0)
+
+
+    // set if allowChangeDD
+    ui->typeDD->setCurrentIndex(0);
+    ui->colorDD->setCurrentIndex(0);
+    ui->timeDD->setCurrentIndex(0);
+    ui->patternDD->setCurrentIndex(0);
+    ui->fabricDD->setCurrentIndex(0);
+    ui->textureDD->setCurrentIndex(0);
+
     ui->checkOutUserLabel->setText("Not Checked Out");
 
     ui->imageLabel->clear();
@@ -71,6 +84,8 @@ void ItemDialog::clear()
 void ItemDialog::setItemData(Item* item)
 {
     clear();
+    setDDSettings();
+
     // qInfo() << "setting item data for " << item;
     currentItem = item;
 
@@ -105,7 +120,6 @@ void ItemDialog::setItemData(Item* item)
     // ui->colorDD->clearEditText();
     Item::ddAddItem(ui->typeDD, item->type);
     Item::ddAddItem(ui->colorDD, item->color);
-
     // costume
 
     // ui->timeDD->clearEditText();
@@ -116,7 +130,6 @@ void ItemDialog::setItemData(Item* item)
     Item::ddAddItem(ui->patternDD, item->pattern);
     Item::ddAddItem(ui->fabricDD, item->fabric);
     Item::ddAddItem(ui->textureDD, item->texture);
-
     if (item->checkOutTo == nullptr)
     {
         ui->checkOutUserLabel->setText("Not Checked Out");
@@ -347,3 +360,13 @@ void ItemDialog::on_genIdButton_clicked()
     // ui->idEdit->setText();
 }
 
+void ItemDialog::setDDSettings()
+{
+    // set if allowChangeDD
+    ui->typeDD->setEditable(allowChangeDD);
+    ui->colorDD->setEditable(allowChangeDD);
+    ui->timeDD->setEditable(allowChangeDD);
+    ui->patternDD->setEditable(allowChangeDD);
+    ui->fabricDD->setEditable(allowChangeDD);
+    ui->textureDD->setEditable(allowChangeDD);
+}
