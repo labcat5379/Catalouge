@@ -24,7 +24,7 @@ class Item : public QObject
         Item(QString newName, bool newIsProp);
         Item(QString newName, bool newIsProp, QUuid newUUID);
         // QHBoxLayout* getHBoxLayout();
-        QWidget* createWidget(QWidget* parentWidget);//, bool isCheckOut);
+        QWidget* createWidget(QWidget* parentWidget, QPixmap pixmap = QPixmap());//, bool isCheckOut);
 
 
         bool getIsProp() {return isProp;};

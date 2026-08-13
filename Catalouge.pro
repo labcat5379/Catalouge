@@ -49,3 +49,6 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 
 # INCLUDEPATH += $$PWD/''
 # DEPENDPATH += $$PWD/''
+
+RESOURCES += \
+    catalougeResources.qrc

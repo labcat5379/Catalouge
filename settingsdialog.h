@@ -15,14 +15,17 @@ class SettingsDialog : public QDialog
 
 // signals:
 
-
 public:
     explicit SettingsDialog(Settings* newSettings, QWidget *parent = nullptr);
     void saveSettings();
-    void loadSettings();
-    void discardSettings();
     void restoreDefaults();
     ~SettingsDialog();
+
+public slots:
+    void loadSettings();
+
+private slots:
+    void iconSizeSpinChanged();
 
 private:
     Ui::SettingsDialog *ui;

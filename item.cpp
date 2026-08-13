@@ -23,7 +23,7 @@
 //     return layout;
 // }
 
-QWidget* Item::createWidget(QWidget* parentWidget)//, bool isCheckOut)
+QWidget* Item::createWidget(QWidget* parentWidget, QPixmap pixmap)//, bool isCheckOut)
 {
     // widget = new QWidget(parentWidget);
     // layout = new QVBoxLayout(widget);
@@ -38,6 +38,12 @@ QWidget* Item::createWidget(QWidget* parentWidget)//, bool isCheckOut)
     QPushButton* butt = new QPushButton(name, widget);
     QLabel* label = new QLabel(name, widget);
     QVBoxLayout* layout = new QVBoxLayout(widget);
+    if (!pixmap.isNull())
+    {
+        // if icon was provided, add to button
+        butt->setIconSize(pixmap.size());
+        butt->setIcon(pixmap);
+    }
     layout->addWidget(butt);
     layout->addWidget(label);
 

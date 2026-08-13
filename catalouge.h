@@ -139,6 +139,11 @@ private:
 
     Settings* settings;
 
+    QWidget* itemCreateWidget(QWidget* parent, Item* item);
+    QSize itemIconSize;
+
+    void updateItemIconSize();
+
 
 private:
     Ui::CatalougeWindow *ui;

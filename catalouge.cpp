@@ -135,9 +135,8 @@ void Catalouge::acceptNewUser(User* newUser)
 
 void Catalouge::acceptNewItem(Item* newItem)
 {
-
     // add to items tab
-    QWidget* widgetItems = newItem->createWidget(ui->scrollItems->widget());//, false);
+    QWidget* widgetItems = itemCreateWidget(ui->scrollItems->widget(), newItem);//newItem->createWidget(ui->scrollItems->widget(), imagePixmap);//, false);
 
     // insert widgetItems into the layout of the items scroll widget
     qobject_cast<QVBoxLayout*>(ui->scrollItems->widget()->layout())->insertWidget(ui->scrollItems->widget()->layout()->count() - 1, widgetItems);
@@ -153,7 +152,7 @@ void Catalouge::acceptNewItem(Item* newItem)
     if (checkOutUser != nullptr)
     {
         // add to checkOut
-        QWidget* widgetItemsCheckOut = newItem->createWidget(ui->scrollOut->widget());//, true);
+        QWidget* widgetItemsCheckOut = itemCreateWidget(ui->scrollOut->widget(), newItem);//newItem->createWidget(ui->scrollOut->widget(), imagePixmap);//, true);
         qobject_cast<QVBoxLayout*>(ui->scrollOut->widget()->layout())->insertWidget(ui->scrollOut->widget()->layout()->count() - 1, widgetItemsCheckOut);
         // add to widgetsList
         widgetsList.append(widgetItemsCheckOut);
@@ -273,7 +272,15 @@ void Catalouge::itemUpdated(Item* item)
 
     for(QWidget* widget : std::as_const(*widgetsList))
     {
+        QFileInfo imageFileInfo(QString(itemImagesDir).append("/").append(item->uuid.toString()).append(".png"));
+        QImage imageImage(imageFileInfo.filePath());
+        QPixmap imagePixmap;
+        imagePixmap.convertFromImage(imageImage);
+        // widget->findChild<QLabel*>()->setPixmap(imagePixmap);
+        // QLabel imageLabel(widget, )
         widget->findChild<QPushButton*>()->setText(item->name);
+        widget->findChild<QPushButton*>()->setIconSize(imagePixmap.size());
+        widget->findChild<QPushButton*>()->setIcon(imagePixmap);
     }
 
     updateItemsJson();
@@ -320,7 +327,13 @@ void Catalouge::addCheckOutItems()
             {
                 qFatal("vLayout is nullptr from addCheckoutItems");
             }
-            QWidget* newWidgetCheckOut = item->createWidget(scrollWidgetCheckOut);//, true);
+
+            QFileInfo imageFileInfo(QString(itemImagesDir).append("/").append(item->uuid.toString()).append(".png"));
+            QImage imageImage(imageFileInfo.filePath());
+            QPixmap imagePixmap;
+            imagePixmap.convertFromImage(imageImage);
+
+            QWidget* newWidgetCheckOut = itemCreateWidget(scrollWidgetCheckOut, item);//item->createWidget(scrollWidgetCheckOut, imagePixmap);//, true);
             vLayoutCheckOut->insertWidget(vLayoutCheckOut->count() - 1, newWidgetCheckOut);
 
             // add to itemsWidgets
@@ -346,7 +359,12 @@ void Catalouge::checkingOutItem()
     QWidget* scrollIn = ui->scrollIn->widget();
     QVBoxLayout* layoutIn = qobject_cast<QVBoxLayout*>(scrollIn->layout());
 
-    QWidget* itemIn = item->createWidget(scrollIn);
+    QFileInfo imageFileInfo(QString(itemImagesDir).append("/").append(item->uuid.toString()).append(".png"));
+    QImage imageImage(imageFileInfo.filePath());
+    QPixmap imagePixmap;
+    imagePixmap.convertFromImage(imageImage);
+
+    QWidget* itemIn = itemCreateWidget(scrollIn, item);//item->createWidget(scrollIn, imagePixmap);
     layoutIn->insertWidget(layoutIn->count()-1, itemIn);
 
     QObject::connect(qobject_cast<QPushButton*>(itemIn->findChild<QPushButton*>()), &QPushButton::clicked, item, &Item::checkInClicked);
@@ -413,7 +431,12 @@ void Catalouge::checkingInItem(QWidget* widget)
             qFatal("layoutOut nullptr Catalogue::checkingInItem");
         }
 
-        QWidget* widgetOut = item->createWidget(scrollWidget);
+        QFileInfo imageFileInfo(QString(itemImagesDir).append("/").append(item->uuid.toString()).append(".png"));
+        QImage imageImage(imageFileInfo.filePath());
+        QPixmap imagePixmap;
+        imagePixmap.convertFromImage(imageImage);
+
+        QWidget* widgetOut = itemCreateWidget(scrollWidget, item);//item->createWidget(scrollWidget, imagePixmap);
         layoutOut->insertWidget(layoutOut->count() - 1, widgetOut);
 
         QObject::connect(qobject_cast<QPushButton*>(widgetOut->findChild<QPushButton*>()), &QPushButton::clicked, item, &Item::checkOutClicked);
@@ -1315,12 +1338,22 @@ void Catalouge::applySettings()
     }
     QJsonObject settingsObject;
     settingsObject.insert("allowChangeDD", settings->allowChangeDD);
+    if (settings->itemIconSizeH > 0 && settings->itemIconSizeV > 0)
+    {
+        settingsObject.insert("itemIconSizeH", settings->itemIconSizeH);
+        settingsObject.insert("itemIconSizeV", settings->itemIconSizeV);
+    }
+    if (settings->itemIconAspectRatio >= 0 && settings->itemIconAspectRatio <= 2)
+    {
+        settingsObject.insert("itemIconAspectRatio", settings->itemIconAspectRatio);
+    }
     qInfo() << "saving!!!!";
     file.write(QJsonDocument(settingsObject).toJson());
     file.close();
 
     // change behavior to match settings
     itemDialog->setAllowChangeDD(settings->allowChangeDD);
+    updateItemIconSize();
 }
 
 void Catalouge::loadSettings()
@@ -1351,10 +1384,74 @@ void Catalouge::loadSettings()
     {
         settings->allowChangeDD = it.value().toBool();
     }
+    if (QJsonObject::Iterator it = settingsObj.find("itemIconSizeH"); it != settingsObj.end())
+    {
+        settings->itemIconSizeH = it.value().toInt();
+    }
+    if (QJsonObject::Iterator it = settingsObj.find("itemIconSizeV"); it != settingsObj.end())
+    {
+        settings->itemIconSizeV = it.value().toInt();
+    }
+    if (settings->itemIconSizeV <= 0 || settings->itemIconSizeH <= 0)
+    {
+        // if itemIconSize is invalid (not positive or 0)
+        settings->itemIconSizeH = 30;
+        settings->itemIconSizeV = 30;
+    }
+
+    if (QJsonObject::Iterator it = settingsObj.find("itemIconAspectRatio"); it != settingsObj.end())
+    {
+        settings->itemIconAspectRatio = it.value().toInt();
+    }
+    if (settings->itemIconAspectRatio < 0 || settings->itemIconAspectRatio > 2)
+    {
+        settings->itemIconAspectRatio = Qt::KeepAspectRatio;
+    }
+
 
     settingsDialog->loadSettings();
     itemDialog->setAllowChangeDD(settings->allowChangeDD);
 
-    qInfo() << settings->allowChangeDD;
+    updateItemIconSize();
 
+}
+
+QWidget* Catalouge::itemCreateWidget(QWidget* parent, Item* item)
+{
+    // create pixmap for the button icon (only reason this is a catalouge func)
+    QFileInfo imageFileInfo(QString(itemImagesDir).append("/").append(item->uuid.toString()).append(".png"));
+    QImage imageImage(imageFileInfo.filePath());
+    QPixmap imagePixmap;
+    imagePixmap.convertFromImage(imageImage);
+
+    imagePixmap = imagePixmap.scaled(itemIconSize, Qt::AspectRatioMode(settings->itemIconAspectRatio));
+
+    return item->createWidget(parent, imagePixmap);//, false);
+}
+
+void Catalouge::updateItemIconSize()
+{
+    itemIconSize.scale(settings->itemIconSizeH, settings->itemIconSizeV, Qt::AspectRatioMode(settings->itemIconAspectRatio));
+    qInfo() << "calling updateItemIconSize, h = " << settings->itemIconSizeH << " , v = " << settings->itemIconSizeV;
+    for (Item* item : std::as_const(items))
+    {
+        QList<QPointer<QWidget>>* widgetsList = &(itemsWidgets.find(item).value());
+        // rename items now
+        cleanQList(widgetsList);
+        for(QWidget* widget : std::as_const(*widgetsList))
+        {
+            qInfo() << "current item " << item->name;
+            QFileInfo imageFileInfo(QString(itemImagesDir).append("/").append(item->uuid.toString()).append(".png"));
+            QImage imageImage(imageFileInfo.filePath());
+            QPixmap imagePixmap;
+            imagePixmap.convertFromImage(imageImage);
+            imagePixmap = imagePixmap.scaled(itemIconSize, Qt::AspectRatioMode(settings->itemIconAspectRatio));
+            // widget->findChild<QLabel*>()->setPixmap(imagePixmap);
+            // QLabel imageLabel(widget, )
+            widget->findChild<QPushButton*>()->setText(item->name);
+            widget->findChild<QPushButton*>()->setIconSize(imagePixmap.size());
+            widget->findChild<QPushButton*>()->setIcon(imagePixmap);
+        }
+
+    }
 }
