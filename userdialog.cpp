@@ -82,3 +82,14 @@ void UserDialog::on_deleteButton_clicked()
     currentUser = nullptr;
     done(QDialog::Rejected);
 }
+
+void UserDialog::on_checkOutListButton_clicked()
+{
+    if (currentUser == nullptr)
+    {
+        // creating new user, dont allow
+        QMessageBox::information(this, "Catalouge", "This user does not exist yet, and has no items checked out.\nSave this user and check out items before creating a checkout list.");
+        return;
+    }
+    emit createCheckOutList(currentUser);
+}

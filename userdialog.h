@@ -22,12 +22,15 @@ signals:
     void sendNewUser(User* newUser);
     void userUpdated(User* user);
     void deleteUser(User* user);
+    void createCheckOutList(User* user);
 
 private slots:
     void on_buttonBox_accepted();
 
 
     void on_deleteButton_clicked();
+
+    void on_checkOutListButton_clicked();
 
 private:
     Ui::UserDialog *ui;

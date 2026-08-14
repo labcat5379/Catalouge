@@ -66,6 +66,8 @@ Catalouge::Catalouge(QWidget *parent)
 
     QObject::connect(settingsDialog, &QDialog::accepted, this, &Catalouge::applySettings);
 
+    QObject::connect(userDialog, &UserDialog::createCheckOutList, this, &Catalouge::createCheckOutList);
+
     initJson();
     loadSettings();
 
@@ -620,8 +622,6 @@ void Catalouge::initJson()
         {
             qInfo() << "itemsDoc for itemFile.fileName = " << itemFile.fileName() << " is not array or obj";
         }
-
-        itemFile.close();
     }
 
     // do all that again for users
@@ -680,8 +680,6 @@ void Catalouge::initJson()
         {
             qInfo() << "usersDoc for userFile.fileName = " << userFile.fileName() << " is not array or obj";
         }
-
-        userFile.close();
     }
     addCheckOutUsers();
 
@@ -990,7 +988,6 @@ void Catalouge::updateItemsJson()
         }
 
         file.write(QJsonDocument(itemObject).toJson());
-        file.close();
     }
 }
 
@@ -1028,7 +1025,6 @@ void Catalouge::updateUsersJson()
         }
 
         file.write(QJsonDocument(userObject).toJson());
-        file.close();
     }
 }
 
@@ -1349,7 +1345,6 @@ void Catalouge::applySettings()
     }
     qInfo() << "saving!!!!";
     file.write(QJsonDocument(settingsObject).toJson());
-    file.close();
 
     // change behavior to match settings
     itemDialog->setAllowChangeDD(settings->allowChangeDD);
@@ -1370,7 +1365,6 @@ void Catalouge::loadSettings()
         qFatal("crashing violently");
     }
     QByteArray settingsBytes = settingsFile.readAll();
-    settingsFile.close();
 
     QJsonDocument settingsDoc = QJsonDocument::fromJson(settingsBytes);
     QJsonObject settingsObj = settingsDoc.object();
@@ -1455,3 +1449,27 @@ void Catalouge::updateItemIconSize()
 
     }
 }
+
+void Catalouge::createCheckOutList(User* user)
+{
+    QString fileString = QFileDialog::getSaveFileName(userDialog, "Choose file to save checkout list to", QString("./%1.cvs").arg(user->getName()), "Comma Seperate Values (*.cvs)");//;, ".",)
+    QFile file(fileString);
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Text ))
+    {
+        qInfo() << "Catalogue::createCheckOutList failed to open " << fileString;
+        return;
+    }
+    QTextStream out(&file);
+    out << "Checkout list for " << user->name << "\nItem,#ID,Replacement Cost\n";
+    int totalReplacementCost = 0;
+    for (Item* item: std::as_const<QList<Item*>>(user->itemList))
+    {
+        totalReplacementCost += item->replacementCost.toInt();
+        out << item->name << "," << item->id << ",\"" << QLocale().toCurrencyString(item->replacementCost.toInt()) << "\"\n";
+    }
+    out << ",Total number of items: " << user->itemList.size() << ",\"Total Replacement Cost: " << QLocale().toCurrencyString(totalReplacementCost) << "\"";
+}
+
+
+
+

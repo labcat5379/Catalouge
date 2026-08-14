@@ -59,6 +59,13 @@
     </layout>
    </item>
    <item>
+    <widget class="QPushButton" name="checkOutListButton">
+     <property name="text">
+      <string>Create checkout list</string>
+     </property>
+    </widget>
+   </item>
+   <item>
     <layout class="QHBoxLayout" name="lowerButtonLayout">
      <property name="sizeConstraint">
       <enum>QLayout::SizeConstraint::SetMinimumSize</enum>

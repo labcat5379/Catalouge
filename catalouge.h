@@ -105,6 +105,8 @@ private slots:
     void applySettings();
     void loadSettings();
 
+    void createCheckOutList(User* user);
+
 private:
     void remove_widget();
     ItemDialog* itemDialog;
