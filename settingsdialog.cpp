@@ -17,7 +17,7 @@ SettingsDialog::SettingsDialog(Settings* newSettings, QWidget *parent)
     QImage imageImage(":/images/testingPixel.png");
     QPixmap imagePixmap;
     imagePixmap.convertFromImage(imageImage);
-    imagePixmap = imagePixmap.scaled(QSize(30,30), Qt::KeepAspectRatioByExpanding);
+    imagePixmap = imagePixmap.scaled(QSize(30,30), Qt::IgnoreAspectRatio);
     ui->iconSizeButton->setIcon(imagePixmap);
 
     // discard settings
@@ -87,12 +87,16 @@ void SettingsDialog::loadSettings()
 void SettingsDialog::iconSizeSpinChanged()
 {
     qInfo() << "spin h set to " << ui->iconSizeSpinH->value() << " , spin v set to " << ui->iconSizeSpinV->value();
-    QIcon oldIcon = ui->iconSizeButton->icon();
-    QPixmap newPixmap = oldIcon.pixmap(ui->iconSizeButton->iconSize());
-    QSize newSize = QSize(ui->iconSizeSpinH->value(), ui->iconSizeSpinV->value());
-    newPixmap = newPixmap.scaled(newSize, Qt::AspectRatioMode(settings->itemIconAspectRatio));
+    // QIcon oldIcon = ui->iconSizeButton->icon();
+    // QPixmap newPixmap = oldIcon.pixmap(ui->iconSizeButton->iconSize());
+    // QSize newSize = QSize(ui->iconSizeSpinH->value(), ui->iconSizeSpinV->value());
+    QImage imageImage(":/images/testingPixel.png");
+    QPixmap imagePixmap;
+    imagePixmap.convertFromImage(imageImage);
+    QSize newSize(ui->iconSizeSpinH->value(), ui->iconSizeSpinV->value());
+    imagePixmap = imagePixmap.scaled(newSize, Qt::IgnoreAspectRatio);
     ui->iconSizeButton->setIconSize(newSize);
-    ui->iconSizeButton->setIcon(newPixmap);
+    ui->iconSizeButton->setIcon(imagePixmap);
     // ui->iconSizeButton->
     // ui->iconSizeButton->setIconSize(QSize(ui->iconSizeSpinH->value(), ui->iconSizeSpinV->value()));
 }
