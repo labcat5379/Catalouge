@@ -1468,6 +1468,15 @@ void Catalouge::createCheckOutList(User* user)
         out << item->name << "," << item->id << ",\"" << QLocale().toCurrencyString(item->replacementCost.toInt()) << "\"\n";
     }
     out << ",Total number of items: " << user->itemList.size() << ",\"Total Replacement Cost: " << QLocale().toCurrencyString(totalReplacementCost) << "\"";
+    out.flush(); // shouldnt be needed, but do this before checking for success
+    if(out.status() == QTextStream::Ok && file.exists())
+    {
+        QMessageBox::information(userDialog, "Success", "The CSV file was saved sucsefully.\nOpen in a spreadsheet application to view or print.");
+    }
+    else
+    {
+        QMessageBox::critical(userDialog, "Failure", "The CSV file was not saved successfully.\nPlease try again later, or select a different file name.");
+    }
 }
 
 
