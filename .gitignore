@@ -86,7 +86,9 @@ CMakeLists.txt.user*
 # beginning of labcat stuff
 */catalougeData/
 */catalougeData/*
+/LinuxCatalouge
 /deleted/
 /otherRepos/
 Catalouge
 catalougeData/
+*.cvs
