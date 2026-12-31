@@ -270,14 +270,16 @@ void Catalouge::itemUpdated(Item* item)
     cleanQList(widgetsList);
     // qInfo() << "clean widgets list " << *widgetsList;
 
-    // rename items now
-
+    itemIconSize.scale(settings->itemIconSizeH, settings->itemIconSizeV, Qt::AspectRatioMode(settings->itemIconAspectRatio));
+    // rename items now, resize items now
+    cleanQList(widgetsList);
     for(QWidget* widget : std::as_const(*widgetsList))
     {
         QFileInfo imageFileInfo(QString(itemImagesDir).append("/").append(item->uuid.toString()).append(".png"));
         QImage imageImage(imageFileInfo.filePath());
         QPixmap imagePixmap;
         imagePixmap.convertFromImage(imageImage);
+        imagePixmap = imagePixmap.scaled(itemIconSize, Qt::AspectRatioMode(settings->itemIconAspectRatio));
         // widget->findChild<QLabel*>()->setPixmap(imagePixmap);
         // QLabel imageLabel(widget, )
         widget->findChild<QPushButton*>()->setText(item->name);
