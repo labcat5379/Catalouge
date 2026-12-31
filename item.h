@@ -33,6 +33,8 @@ class Item : public QObject
 
         static void ddAddItem(QComboBox* dd, QString text);
 
+        bool itemMatchSearch(QString currentText);
+
         // json data saving
         static Item* fromJson(QJsonObject* object);
         // QJsonObject toJson();

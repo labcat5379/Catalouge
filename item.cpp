@@ -110,6 +110,143 @@ void Item::ddAddItem(QComboBox* dd, QString text)
     dd->setCurrentIndex(index);
 }
 
+bool Item::itemMatchSearch(QString currentText)
+{
+    if (currentText.isNull())
+    {
+        return true;
+    }
+
+    currentText = currentText.simplified();
+
+    if (id != 0 && currentText.contains(QString::number(id).simplified(), Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(name.isNull()) && !(name.isNull()) && currentText.contains(name.simplified(), Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(location.isNull()) && currentText.contains(location.simplified(), Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(partOfSetText.isNull()) && currentText.contains(partOfSetText.simplified(), Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(multiplesText.isNull()) && currentText.contains(multiplesText.simplified(), Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(replacementCost.isNull()) && currentText.contains(replacementCost.simplified(), Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(rentalCost.isNull()) && currentText.contains(rentalCost.simplified(), Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(designer.isNull()) && currentText.contains(designer.simplified(), Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(notes.isNull()) && currentText.contains(notes.simplified(), Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(type.isNull()) && currentText.contains(type.simplified(), Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(color.isNull()) && currentText.contains(color.simplified(), Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(timePeriod.isNull()) && currentText.contains(timePeriod.simplified(), Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(pattern.isNull()) && currentText.contains(pattern.simplified(), Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(fabric.isNull()) && currentText.contains(fabric.simplified(), Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(texture.isNull()) && currentText.contains(texture.simplified(), Qt::CaseInsensitive))
+    {
+        return true;
+    }
+
+
+
+
+    if (id != 0 && QString::number(id).simplified().contains(currentText, Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(name.isNull()) && name.simplified().contains(currentText, Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(location.isNull()) && location.simplified().contains(currentText, Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(partOfSetText.isNull()) && partOfSetText.simplified().contains(currentText, Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(multiplesText.isNull()) && multiplesText.simplified().contains(currentText, Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(replacementCost.isNull()) && replacementCost.simplified().contains(currentText, Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(rentalCost.isNull()) && rentalCost.simplified().contains(currentText, Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(designer.isNull()) && designer.simplified().contains(currentText, Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(notes.isNull()) && notes.simplified().contains(currentText, Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(type.isNull()) && type.simplified().contains(currentText, Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(color.isNull()) && color.simplified().contains(currentText, Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(timePeriod.isNull()) && timePeriod.simplified().contains(currentText, Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(pattern.isNull()) && pattern.simplified().contains(currentText, Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(fabric.isNull()) && fabric.simplified().contains(currentText, Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    if (!(texture.isNull()) && texture.simplified().contains(currentText, Qt::CaseInsensitive))
+    {
+        return true;
+    }
+    return false;
+}
+
+
 void Item::checkOutClicked()
 {
     // qInfo() << "check out item clciked" << this << "named " << this->name;

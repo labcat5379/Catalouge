@@ -1244,7 +1244,7 @@ void Catalouge::anySearchBoxEdited(QString currentText, QScrollArea* scrollArea)
             {
                 QString idString = QString::number(item->id).simplified();
                 // visibleWidget->setVisible(item->id == searchId || searchId == 0);
-                visibleWidget->setVisible(currentText.isNull() || currentText.contains(idString, Qt::CaseInsensitive) || idString.contains(currentText, Qt::CaseInsensitive) || currentText.contains(item->name.simplified()) || item->name.simplified().contains(currentText));//||searchId == 0
+                visibleWidget->setVisible(item->itemMatchSearch(currentText));
             }
         }
     }
